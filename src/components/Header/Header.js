@@ -1,0 +1,38 @@
+import { useEffect, useState } from "react";
+
+import useWindowDimensions from "../../hooks/useWindowDimensions";
+import HeaderMenu from "../HeaderMenu/HeaderMenu";
+import Links from "../Links/Links";
+import styles from "./Header.module.scss";
+
+function Header() {
+  const [menuToggle, setMenuToggle] = useState(false);
+  const toggleMenuHandler = () => setMenuToggle((prevToggle) => !prevToggle);
+  const { width } = useWindowDimensions();
+
+  // Mobile Menu Disabled when exceeds 765px
+  useEffect(() => {
+    if (width > 765) setMenuToggle(false);
+  }, [width, setMenuToggle]);
+
+  return (
+    <>
+      <header className={styles.header}>
+        <h1>
+          <a href="#About">Resource Tracker</a>
+        </h1>
+        <nav className={styles.header__desktop_nav}></nav>
+        <button
+          className={styles.header__mobile_btn}
+          onClick={toggleMenuHandler}
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+    </>
+  );
+}
+
+export default Header;
